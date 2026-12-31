@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Multilingual Movie Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">ML Recommender</span>
+        <h1>CineMatch</h1>
+        <p>Find similar movies across <strong>Kannada, English, Hindi, Malayalam, Tamil &amp; Telugu</strong></p>
+      </div>
+    </header>
+
+    <section class="search-panel">
+      <form id="search-form" class="search-box" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            id="movie-input"
+            type="text"
+            placeholder="Search a movie (e.g. Kantara, RRR, 3 Idiots, Vikram, Inception)..."
+            aria-label="Movie title"
+          />
+          <ul id="suggestions" class="suggestions hidden"></ul>
+        </div>
+        <button type="submit" class="btn-primary">Recommend</button>
+      </form>
+
+      <div class="filter-row">
+        <span class="filter-label">Recommend in:</span>
+        <div id="lang-filters" class="lang-pills">
+          <button type="button" class="pill active" data-lang="All">All Languages</button>
+          <button type="button" class="pill" data-lang="Kannada">Kannada</button>
+          <button type="button" class="pill" data-lang="English">English</button>
+          <button type="button" class="pill" data-lang="Hindi">Hindi</button>
+          <button type="button" class="pill" data-lang="Malayalam">Malayalam</button>
+          <button type="button" class="pill" data-lang="Tamil">Tamil</button>
+          <button type="button" class="pill" data-lang="Telugu">Telugu</button>
+        </div>
+      </div>
+
+      <div class="quick-picks">
+        <span class="filter-label">Try:</span>
+        <div class="pick-list">
+          {% for m in featured %}
+          <button type="button" class="pick-chip" data-title="{{ m.title }}">
+            {{ m.title }} <span class="chip-lang">{{ m.language }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <div id="status-msg" class="status-msg hidden"></div>
+
+    <section id="selected-section" class="selected-section hidden"></section>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="results-header">
+        <h2>Recommended Movies</h2>
+        <span id="results-subtitle" class="results-subtitle"></span>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
