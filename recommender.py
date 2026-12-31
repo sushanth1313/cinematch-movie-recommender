@@ -1,6 +1,7 @@
 """Content-based movie recommendation engine built from movierecommended.ipynb."""
 
 import ast
+import json
 import os
 import pandas as pd
 from nltk.stem.porter import PorterStemmer
@@ -101,10 +102,18 @@ class MovieRecommender:
         ].copy()
 
         existing_titles = set(tmdb_df["title"].str.lower())
+        extra_sources = list(MULTILINGUAL_MOVIES)
+        extra_json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_movies.json")
+        if os.path.exists(extra_json_path):
+            with open(extra_json_path, encoding="utf-8") as f:
+                extra_sources.extend(json.load(f))
+
         extra_rows = []
-        for item in MULTILINGUAL_MOVIES:
-            if item["title"].lower() in existing_titles:
+        for item in extra_sources:
+            title_key = item["title"].lower()
+            if title_key in existing_titles:
                 continue
+            existing_titles.add(title_key)
             extra_rows.append(
                 {
                     "movie_id": item["movie_id"],
@@ -140,8 +149,7 @@ class MovieRecommender:
         self.df["tags"] = self.df.apply(build_tags, axis=1)
 
         self.cv = CountVectorizer(max_features=5000, stop_words="english")
-        vectors = self.cv.fit_transform(self.df["tags"]).toarray()
-        self.similarity = cosine_similarity(vectors)
+        self.vectors = self.cv.fit_transform(self.df["tags"])
 
         # Fast case-insensitive lookup
         self._title_to_idx = {}
@@ -153,7 +161,7 @@ class MovieRecommender:
     def _serialize_movie(self, idx, score=None):
         row = self.df.iloc[idx]
         data = {
-            "movie_id": int(row["movie_id"]),
+            "movie_id": str(row["movie_id"]),
             "title": row["title"],
             "language": row["language"],
             "year": row["year"] or "",
@@ -202,7 +210,7 @@ class MovieRecommender:
                 return None, []
             idx = int(matches.index[0])
 
-        distances = self.similarity[idx]
+        distances = cosine_similarity(self.vectors[idx], self.vectors).ravel()
         ranked = sorted(enumerate(distances), key=lambda x: x[1], reverse=True)
 
         recommendations = []
