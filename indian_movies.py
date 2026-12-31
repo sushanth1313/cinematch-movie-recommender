@@ -14,6 +14,17 @@ MULTILINGUAL_MOVIES = [
         "overview": "A fiery young man clashes with an upright forest officer in a coastal Karnataka village where ancient folklore, demigods, and land rights collide."
     },
     {
+        "movie_id": 900009,
+        "title": "Kantara: Chapter 1",
+        "language": "Kannada",
+        "release_date": "2025-10-02",
+        "genres": ["Action", "Adventure", "Drama", "Thriller"],
+        "keywords": ["folklore", "forest", "tradition", "ritual", "village", "spirituality", "prequel", "mythology"],
+        "cast": ["Rishab Shetty", "Rukmini Vasanth", "Jayaram"],
+        "crew": ["Rishab Shetty"],
+        "overview": "Set during the Kadamba dynasty, a prequel exploring the mystical origins of the Panjurli Daiva, ancient forest guardians, and coastal Karnataka folklore."
+    },
+    {
         "movie_id": 900002,
         "title": "K.G.F: Chapter 1",
         "language": "Kannada",

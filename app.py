@@ -129,7 +129,7 @@ def index():
 def api_movies():
     query = request.args.get("q", "")
     language = request.args.get("lang", "All")
-    return jsonify(recommender.search_movies(query=query, language=language, limit=12))
+    return jsonify(recommender.search_movies(query=query, language=language, limit=25))
 
 
 @app.route("/api/recommend")
@@ -139,7 +139,7 @@ def api_recommend():
     if not title:
         return jsonify({"error": "Please enter a movie title."}), 400
 
-    selected, recommendations = recommender.recommend(title, language=language, top_n=8)
+    selected, recommendations = recommender.recommend(title, language=language, top_n=24)
     if selected is None:
         return jsonify({"error": f'Movie "{title}" not found. Try selecting one from suggestions.'}), 404
 
